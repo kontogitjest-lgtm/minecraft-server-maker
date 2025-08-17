@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Kreator serwera Minecraft</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #222;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #333;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Stwórz plik server.properties</h2>
+    
+    <label>Nazwa serwera (MOTD):</label>
+    <input type="text" id="motd" value="Mój serwer Minecraft">
+
+    <label>Maksymalna liczba graczy:</label>
+    <input type="number" id="maxPlayers" value="20">
+
+    <label>Tryb gry:</label>
+    <select id="gamemode">
+      <option value="survival">Survival</option>
+      <option value="creative">Creative</option>
+      <option value="adventure">Adventure</option>
+      <option value="spectator">Spectator</option>
+    </select>
+
+    <label>Whitelist (tylko zaproszeni gracze):</label>
+    <select id="whitelist">
+      <option value="false">Wyłączona</option>
+      <option value="true">Włączona</option>
+    </select>
+
+    <button onclick="generateFile()">Pobierz plik</button>
+  </div>
+
+  <script>
+    function generateFile() {
+      const motd = document.getElementById("motd").value;
+      const maxPlayers = document.getElementById("maxPlayers").value;
+      const gamemode = document.getElementById("gamemode").value;
+      const whitelist = document.getElementById("whitelist").value;
+
+      const content = 
+`# Minecraft server properties
+motd=${motd}
+max-players=${maxPlayers}
+gamemode=${gamemode}
+white-list=${whitelist}
+enable-command-block=true
+spawn-protection=0
+view-distance=10
+`;
+
+      const blob = new Blob([content], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "server.properties";
+      link.click();
+    }
+  </script>
+</body>
+</html>
